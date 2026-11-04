@@ -1,0 +1,9 @@
+{
+  "name": "metric-sentinel-telegram-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node bot.mjs" },
+  "engines": { "node": ">=20" },
+  "optionalDependencies": { "firebase-admin": "^12.7.0" }
+}
