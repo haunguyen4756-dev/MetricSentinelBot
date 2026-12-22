@@ -136,7 +136,7 @@ const MIN_RANK = { crit: 3, warn: 2, all: 1 };
 const SEV_LABEL = { crit: 'critical only', warn: 'critical + warnings', all: 'everything' };
 const ICON = { crit: '🔴', warn: '🟠', good: '🟢', info: '🔵' };
 const TIER_ICON = { green: '🟢', yellow: '🟡', red: '🔴' };
-const CHAINS = { 1: 'Ethereum', 56: 'BNB Chain', 4663: 'Robinhood Chain', 46630: 'Robinhood Chain Testnet' };
+const CHAINS = { 1: 'Ethereum', 56: 'BNB Chain', 8453: 'Base', 4663: 'Robinhood Chain', 46630: 'Robinhood Chain Testnet' };
 
 const newSub = (user = '') => ({ sev: 'all', types: DEFAULT_TYPES.slice(), watchOnly: false, watch: [], muted: false, user, createdAt: Date.now() });
 const chainName = id => CHAINS[id] || ('Chain ' + id);
@@ -464,7 +464,7 @@ async function onMessage(m) {
       if (arg) {
         const q = arg.toLowerCase();
         list = POOLS.filter(p => chainName(p.chainId).toLowerCase().includes(q) || String(p.chainId) === q);
-        if (!list.length) return send(chat, `No pools found on “${esc(arg)}”. Try /pools robinhood, /pools ethereum or /pools bnb.`);
+        if (!list.length) return send(chat, `No pools found on “${esc(arg)}”. Try /pools robinhood, /pools ethereum, /pools bnb or /pools base.`);
       }
       return send(chat, poolsText(list, 10, arg));
     }
